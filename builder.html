@@ -92,8 +92,8 @@
                                 <button type="button" id="footerSelectAll" class="footer-action-btn">
                                     <i class="fa-solid fa-object-group"></i> Select All
                                 </button>
-                                <button type="button" id="footerSizeFromPixels" class="footer-action-btn" title="Resize selected images (or all, if none are selected) from their pixel size and DPI">
-                                    <i class="fa-solid fa-ruler-combined"></i> Size from Pixels
+                                <button type="button" id="footerSizeFromPixels" class="footer-action-btn" title="Put selected images (or all, if none are selected) back to their automatic size, using the &quot;Size of New Images&quot; setting">
+                                    <i class="fa-solid fa-ruler-combined"></i> Reset Size
                                 </button>
                                 <button type="button" id="footerDeleteAll" class="footer-action-btn">
                                     <i class="fa-solid fa-trash"></i> Delete All
@@ -166,20 +166,37 @@
                         <small>Keeps different sizes on separate sheets.</small>
                     </div>
 
-                    <div class="setting-group">
-                        <label for="sourceDpi">Image Size from Pixels:</label>
-                        <div class="bleed-setting-row">
+                    <fieldset class="setting-group size-mode-group">
+                        <legend>Size of New Images:</legend>
+                        <div class="size-mode-options">
+                            <label class="size-mode-option is-checked">
+                                <input type="radio" name="sizeMode" value="file" checked>
+                                <span class="size-mode-text">
+                                    <span class="size-mode-title">Size saved in the file</span>
+                                    <span class="size-mode-sub">Keeps the size it was exported at</span>
+                                </span>
+                            </label>
+                            <label class="size-mode-option">
+                                <input type="radio" name="sizeMode" value="pixels">
+                                <span class="size-mode-text">
+                                    <span class="size-mode-title">From pixels</span>
+                                    <span class="size-mode-sub">Pixels ÷ DPI, ignores saved size</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="size-mode-dpi-row">
+                            <label for="sourceDpi" id="sourceDpiLabel" class="size-mode-dpi-label">If a file has no size saved, use</label>
                             <div class="bleed-setting-input">
-                                <input type="number" id="sourceDpi" value="300" min="50" max="2400" step="1" inputmode="numeric" aria-label="Default image DPI">
+                                <input type="number" id="sourceDpi" value="300" min="50" max="2400" step="1" inputmode="numeric">
                                 <span class="bleed-setting-suffix">DPI</span>
                             </div>
                         </div>
-                        <div class="checkbox-group">
-                            <input type="checkbox" id="useFileDpi" checked>
-                            <label for="useFileDpi" class="checkbox-label">Use DPI saved in the file when available</label>
+                        <small id="sizeModeHint">100 mm wide stays 100 mm, whatever the resolution. Files with no size saved are flagged on their tile.</small>
+                        <div class="size-mode-apply" id="sizeModeApply" hidden>
+                            <span>Images already added keep their size.</span>
+                            <button type="button" id="sizeModeApplyBtn" class="size-mode-apply-btn">Update them too</button>
                         </div>
-                        <small>New images print at pixels ÷ DPI (e.g. 3000 px at 300 DPI = 10 in). Images too big for the sheet are scaled down to fit.</small>
-                    </div>
+                    </fieldset>
 
                     <div class="setting-group">
                         <label for="pdfCompression">PDF Image Compression:</label>

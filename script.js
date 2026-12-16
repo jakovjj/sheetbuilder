@@ -218,12 +218,15 @@ class SheetBuilder {
 
     initializeDpiSettings() {
         const dpiEl = document.getElementById('sourceDpi');
-        const useFileEl = document.getElementById('useFileDpi');
+        const modeEls = Array.from(document.querySelectorAll('input[name="sizeMode"]'));
         try {
             const savedDpi = parseFloat(localStorage.getItem('sheetbuilder_source_dpi'));
             if (dpiEl && Number.isFinite(savedDpi)) dpiEl.value = String(savedDpi);
-            const savedUseFile = localStorage.getItem('sheetbuilder_use_file_dpi');
-            if (useFileEl && savedUseFile !== null) useFileEl.checked = savedUseFile === '1';
+            let savedMode = localStorage.getItem('sheetbuilder_size_mode');
+            // Older versions stored a "use file DPI" checkbox instead of a mode.
+            if (savedMode === null && localStorage.getItem('sheetbuilder_use_file_dpi') === '0') savedMode = 'pixels';
+            const match = modeEls.find(el => el.value === savedMode);
+            if (match) match.checked = true;
         } catch {
             // localStorage may be unavailable (private mode); defaults are fine.
         }
@@ -233,20 +236,58 @@ class SheetBuilder {
             if (dpiEl) dpiEl.value = String(dpi);
             try {
                 localStorage.setItem('sheetbuilder_source_dpi', String(dpi));
-                localStorage.setItem('sheetbuilder_use_file_dpi', useFileDpi ? '1' : '0');
+                localStorage.setItem('sheetbuilder_size_mode', useFileDpi ? 'file' : 'pixels');
             } catch {
                 // ignore
             }
+            this.updateSizeModeHint();
         };
-        if (dpiEl) dpiEl.addEventListener('change', save);
-        if (useFileEl) useFileEl.addEventListener('change', save);
+        if (dpiEl) {
+            dpiEl.addEventListener('change', save);
+            dpiEl.addEventListener('input', () => this.updateSizeModeHint());
+        }
+        const applyBox = document.getElementById('sizeModeApply');
+        const applyBtn = document.getElementById('sizeModeApplyBtn');
+        modeEls.forEach(el => el.addEventListener('change', () => {
+            save();
+            // Offer to re-size images that are already on the list, right where the setting was changed.
+            if (applyBox) applyBox.hidden = !(this.images && this.images.length > 0);
+        }));
+        if (applyBtn) applyBtn.addEventListener('click', () => {
+            this.sizeImagesFromPixels({ all: true });
+            if (applyBox) applyBox.hidden = true;
+        });
+        this.updateSizeModeHint();
     }
 
     getSourceDpiSettings() {
         const raw = parseFloat(document.getElementById('sourceDpi')?.value);
         const dpi = Number.isFinite(raw) ? Math.min(2400, Math.max(50, Math.round(raw))) : 300;
-        const useFileEl = document.getElementById('useFileDpi');
-        return { dpi, useFileDpi: useFileEl ? useFileEl.checked : true };
+        const modeEl = document.querySelector('input[name="sizeMode"]:checked');
+        return { dpi, useFileDpi: modeEl ? modeEl.value !== 'pixels' : true };
+    }
+
+    // Plain-language explanation under the sizing setting, matching the chosen mode.
+    updateSizeModeHint() {
+        const hint = document.getElementById('sizeModeHint');
+        const dpiLabel = document.getElementById('sourceDpiLabel');
+        const { dpi, useFileDpi } = this.getSourceDpiSettings();
+        const inches = this.unit === 'in';
+        const exampleIn = 3000 / dpi;
+        const example = inches
+            ? `${Number(exampleIn.toFixed(2))} in`
+            : `${Math.round(exampleIn * 25.4)} mm`;
+        const saved = inches ? '4 in wide stays 4 in' : '100 mm wide stays 100 mm';
+        if (dpiLabel) dpiLabel.textContent = useFileDpi ? 'If a file has no size saved, use' : 'Pixels per inch';
+        if (hint) {
+            hint.textContent = useFileDpi
+                ? `${saved}, whatever the resolution. Files with no size saved are flagged on their tile.`
+                : `3000 px at ${dpi} DPI = ${example}.`;
+        }
+        document.querySelectorAll('.size-mode-option').forEach(opt => {
+            const input = opt.querySelector('input');
+            opt.classList.toggle('is-checked', Boolean(input?.checked));
+        });
     }
 
     // DPI used to turn an image's pixels into a print size.
@@ -278,6 +319,8 @@ class SheetBuilder {
         }
 
         const dpi = this.resolveImageDpi(image);
+        const { useFileDpi } = this.getSourceDpiSettings();
+        const fromFile = useFileDpi && Number.isFinite(image.fileDpi) && image.fileDpi > 0;
         let width = (pxW / dpi) * 25.4;
         let height = (pxH / dpi) * 25.4;
         let fitted = false;
@@ -295,6 +338,8 @@ class SheetBuilder {
                 fitted = true;
             }
         }
+        // Remembered so the tile can explain an automatic size until the user changes it.
+        image.autoSize = { width, height, fitted, guessed: useFileDpi && !fromFile };
         return { width, height, fitted };
     }
 
@@ -316,6 +361,7 @@ class SheetBuilder {
             badge.hidden = true;
             return;
         }
+        this.updateSizeNoteBadge(image, config);
         const rounded = Math.round(dpi);
         badge.hidden = false;
         badge.textContent = `${rounded} DPI`;
@@ -325,6 +371,32 @@ class SheetBuilder {
         if (rounded < 150) hint = ' May print blurry: make it smaller or use a higher-resolution file.';
         else if (rounded < 200) hint = ' Acceptable, but may look soft up close.';
         badge.title = `${image.originalWidth}×${image.originalHeight} px printed at this size ≈ ${rounded} DPI.${hint}`;
+    }
+
+    // Small tag on the tile when the automatic size needs a second look.
+    updateSizeNoteBadge(image, config) {
+        const note = config?.querySelector('.size-note-badge');
+        if (!note) return;
+        const auto = image.autoSize;
+        const untouched = auto
+            && Math.abs(image.width - auto.width) < 0.01
+            && Math.abs(image.height - auto.height) < 0.01;
+        let text = '';
+        let title = '';
+        let kind = '';
+        if (untouched && auto.guessed) {
+            text = 'No size in file';
+            kind = 'guessed';
+            title = `This file doesn't say how big it should print, so it was sized at ${this.getSourceDpiSettings().dpi} DPI. Check the size.`;
+        } else if (untouched && auto.fitted) {
+            text = 'Shrunk to fit';
+            kind = 'fitted';
+            title = 'This image was bigger than the sheet, so it was scaled down to fit.';
+        }
+        note.hidden = !text;
+        note.textContent = text;
+        note.title = title;
+        note.dataset.kind = kind;
     }
 
     flashUploadStatus(text, durationMs = 2500) {
@@ -338,14 +410,14 @@ class SheetBuilder {
         }, durationMs);
     }
 
-    // Resize selected images (or all, if none are selected) from their pixels and DPI.
-    sizeImagesFromPixels() {
+    // Reset selected images (or all, if none are selected) to their automatic size.
+    sizeImagesFromPixels({ all = false } = {}) {
         if (!this.images || this.images.length === 0) {
             alert('Please upload some images first!');
             return;
         }
 
-        const useSelection = this.selectedImages.size > 0;
+        const useSelection = !all && this.selectedImages.size > 0;
         const targets = useSelection
             ? this.images.filter(img => this.selectedImages.has(img.id))
             : this.images;
@@ -365,17 +437,18 @@ class SheetBuilder {
         const n = targets.length;
         const scope = useSelection ? `${n} selected image${n === 1 ? '' : 's'}` : `all ${n} image${n === 1 ? '' : 's'}`;
         const fittedNote = fitted > 0 ? ` ${fitted} scaled down to fit the sheet.` : '';
-        this.flashUploadStatus(`Sized ${scope} from pixels.${fittedNote}`, fitted > 0 ? 4000 : 2500);
+        const how = this.getSourceDpiSettings().useFileDpi ? 'to their saved file size' : 'from pixels';
+        this.flashUploadStatus(`Reset ${scope} ${how}.${fittedNote}`, fitted > 0 ? 4000 : 2500);
     }
 
-    // Reads the print DPI stored in a PNG (pHYs) or JPEG (JFIF/EXIF) header. Returns null if absent.
+    // Reads the resolution saved in a PNG (pHYs) or JPEG (Photoshop/JFIF/EXIF) header. Returns null if absent.
+    // Pixels ÷ this resolution is the physical size the file was exported at, so it is kept unrounded.
     async readEmbeddedDpi(file) {
         try {
-            const buf = await file.slice(0, 256 * 1024).arrayBuffer();
+            const buf = await file.slice(0, 512 * 1024).arrayBuffer();
             const view = new DataView(buf);
             const dpi = this.parsePngDpi(view) ?? this.parseJpegDpi(view);
-            // 72/96 are software defaults that almost never reflect an intended print size.
-            if (!Number.isFinite(dpi) || dpi <= 96 || dpi > 2400) return null;
+            if (!Number.isFinite(dpi) || dpi < 1 || dpi > 10000) return null;
             return dpi;
         } catch {
             return null;
@@ -392,7 +465,7 @@ class SheetBuilder {
                 if (len < 9 || off + 17 > view.byteLength) return null;
                 const pixelsPerUnitX = view.getUint32(off + 8);
                 const unit = view.getUint8(off + 16); // 1 = metre
-                return unit === 1 && pixelsPerUnitX > 0 ? Math.round(pixelsPerUnitX * 0.0254) : null;
+                return unit === 1 && pixelsPerUnitX > 0 ? pixelsPerUnitX * 0.0254 : null;
             }
             if (type === 0x49444154 || type === 0x49454E44) return null; // IDAT / IEND: pHYs must come before
             off += 12 + len;
@@ -405,6 +478,7 @@ class SheetBuilder {
         let off = 2;
         let jfifDpi = null;
         let exifDpi = null;
+        let psDpi = null;
         while (off + 4 <= view.byteLength) {
             if (view.getUint8(off) !== 0xFF) break;
             const marker = view.getUint8(off + 1);
@@ -420,14 +494,18 @@ class SheetBuilder {
                 const units = view.getUint8(seg + 7);
                 const xDensity = view.getUint16(seg + 8);
                 if (xDensity > 0 && units === 1) jfifDpi = xDensity;
-                else if (xDensity > 0 && units === 2) jfifDpi = Math.round(xDensity * 2.54);
+                else if (xDensity > 0 && units === 2) jfifDpi = xDensity * 2.54;
             } else if (marker === 0xE1 && exifDpi === null && segEnd - seg >= 14
                 && view.getUint32(seg) === 0x45786966 && view.getUint16(seg + 4) === 0) { // "Exif\0\0"
                 exifDpi = this.parseExifDpi(view, seg + 6, segEnd);
+            } else if (marker === 0xED && psDpi === null) {
+                psDpi = this.parsePhotoshopDpi(view, seg, segEnd);
             }
             off += 2 + len;
         }
-        // Prefer whichever value looks deliberately set (above the 72/96 defaults).
+        // Photoshop's own resolution record is what its Image Size dialog shows, so it wins.
+        if (psDpi > 0) return psDpi;
+        // Otherwise prefer whichever value looks deliberately set (above the 72/96 defaults).
         if (jfifDpi > 96) return jfifDpi;
         if (exifDpi > 96) return exifDpi;
         return jfifDpi ?? exifDpi;
@@ -462,8 +540,34 @@ class SheetBuilder {
             }
         }
         if (!(xRes > 0)) return null;
-        if (unit === 2) return Math.round(xRes);
-        if (unit === 3) return Math.round(xRes * 2.54);
+        if (unit === 2) return xRes;
+        if (unit === 3) return xRes * 2.54;
+        return null;
+    }
+
+    // Photoshop APP13 "8BIM" resource 0x03ED (ResolutionInfo): horizontal resolution, 16.16 fixed, pixels per inch.
+    parsePhotoshopDpi(view, seg, end) {
+        const sig = 'Photoshop 3.0\0';
+        if (seg + sig.length > end) return null;
+        for (let i = 0; i < sig.length; i++) {
+            if (view.getUint8(seg + i) !== sig.charCodeAt(i)) return null;
+        }
+        let off = seg + sig.length;
+        while (off + 12 <= end) {
+            if (view.getUint32(off) !== 0x3842494D) return null; // "8BIM"
+            const id = view.getUint16(off + 4);
+            const nameLen = view.getUint8(off + 6);
+            let p = off + 6 + 1 + nameLen;
+            if ((1 + nameLen) % 2) p += 1; // Pascal name is padded to an even length
+            if (p + 4 > end) return null;
+            const size = view.getUint32(p);
+            const data = p + 4;
+            if (id === 0x03ED && size >= 4 && data + 4 <= end) {
+                const dpi = view.getUint32(data) / 65536;
+                return dpi > 0 ? dpi : null;
+            }
+            off = data + size + (size % 2);
+        }
         return null;
     }
 
@@ -472,6 +576,7 @@ class SheetBuilder {
         document.querySelectorAll('[data-unit-label]').forEach((el) => {
             el.textContent = label;
         });
+        this.updateSizeModeHint();
     }
 
     updatePaperSizeOptionLabels() {
@@ -1133,6 +1238,7 @@ class SheetBuilder {
         config.innerHTML = `
             <div class="image-thumb" title="${imageData.name}">
                 <img src="${imageData.dataUrl}" alt="${imageData.name}">
+                <span class="size-note-badge" hidden></span>
                 <span class="dpi-badge" hidden></span>
             </div>
             <div class="image-bar">
