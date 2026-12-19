@@ -2,7 +2,7 @@
 
 Lets Claude lay out your images on print sheets and rolls with as little waste as possible, then export a print-ready PDF or PNG. Use it for DTF gang sheets on 13", 22" or 24" film for heat press transfers (t-shirts, hoodies, tote bags), print-and-play and prototype cards, tiles and tokens for board and card games, sticker sheets, labels and photo prints. Images are placed at their real physical size, rotated where that fits more on the sheet, with the spacing you need for cutting.
 
-The plugin has one skill, `sheetbuilder`. It runs the [SheetBuilder CLI](https://www.npmjs.com/package/sheetbuilder), pinned to version 0.1.0, through `npx`, so the only setup is Node.js 20.9 or later. The first run downloads that package from the npm registry; that is the only network access. All image processing happens on your machine: no images or other data are uploaded or sent anywhere, and nothing is stored apart from the PDF or PNG files you ask for.
+The plugin has one skill, `gang-sheet-layout`. It runs the [SheetBuilder CLI](https://www.npmjs.com/package/sheetbuilder), pinned to version 0.1.0, through `npx`, so the only setup is Node.js 20.9 or later. The first run downloads that package from the npm registry; that is the only network access. All image processing happens on your machine: no images or other data are uploaded or sent anywhere, and nothing is stored apart from the PDF or PNG files you ask for.
 
 Install in Claude Code:
 

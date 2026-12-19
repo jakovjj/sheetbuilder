@@ -59,7 +59,7 @@ npx sheetbuilder pack --job order-1234.json --json
 
 ## Claude plugin
 
-The [`plugin/`](https://github.com/jakovjj/sheetbuilder/tree/main/plugin) folder of the repository is a Claude Code plugin with a `sheetbuilder` skill. The skill teaches Claude when to use the CLI, how to settle print sizes, how to run a dry run first, and what to report back.
+The [`plugin/`](https://github.com/jakovjj/sheetbuilder/tree/main/plugin) folder of the repository is a Claude Code plugin with a `gang-sheet-layout` skill. The skill teaches Claude when to use the CLI, how to settle print sizes, how to run a dry run first, and what to report back.
 
 In Claude Code:
 

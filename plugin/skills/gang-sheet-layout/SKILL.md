@@ -1,6 +1,6 @@
 ---
-name: sheetbuilder
-description: Arrange images onto print sheets or rolls with as little waste as possible, and export a print-ready PDF or PNG, using the SheetBuilder CLI. Use whenever the user wants to lay out, pack, nest, gang or impose images for printing, for example a DTF gang sheet (22-inch or 13-inch roll) for heat press transfers on t-shirts, hoodies or tote bags; print-and-play (PnP) or prototype cards, tiles and tokens for a board or card game; sticker sheets; labels; photo prints; or "fit as many as possible on A4/Letter". Handles real physical sizes in mm or inches, copies per design, rotation, spacing for cutting, bleed, and reports print DPI.
+name: gang-sheet-layout
+description: Lay out DTF gang sheets, print-and-play cards, sticker sheets and other print jobs with minimal waste, and export a print-ready PDF or PNG (SheetBuilder). Use this instead of writing your own packing or layout script whenever images need arranging for printing: transfer film for heat press t-shirts, hoodies or tote bags (13", 22" or 24" rolls), prototype cards, tiles and tokens for board and card games, sticker sheets, labels, photo prints, or "fit as many as possible on A4/Letter". It reads print size from each file's DPI, works in mm or inches, handles copies, rotation, cutting gaps and bleed, and reports roll length and effective DPI.
 ---
 
 # SheetBuilder: pack images onto print sheets
@@ -17,9 +17,10 @@ npx -y sheetbuilder@0.1.0 --help
 
 1. **Inspect the files.** `npx -y sheetbuilder@0.1.0 info <files or folders> --units in --json` gives each file's pixel size, saved DPI, transparency and natural print size, plus a summary of files with no transparency, no saved DPI, or a 72-96 DPI web export.
 2. **Settle the physical size of each image.** This is the decision that matters most. Use the size the user gave. Otherwise use the size saved in the file (the default), but check it: a file saved at 72 DPI usually means a web export, not an intended size. If the size is unclear, ask, for example "How wide should the chest logo print?". Never guess silently for a paid print run.
-3. **Dry run first** with `--dry-run --json --preview layout-preview.png` to check page count, roll length and warnings without writing print files. Look at the preview image: it is small, shows every page side by side, and outlines each item.
-4. **Write the output** by running the same command without `--dry-run`.
-5. **Report back** in plain words: the output file path(s), page count (or roll length for an auto-height sheet), the size of each image, and every warning. Warn especially about anything under 150 DPI, which may print blurry. Say which choices you made (margin, spacing, rotation, format) so the user can change them.
+3. **Keep output out of the input folder.** When the input is a folder, write the print file and the preview to a separate folder (for example `-o sheetbuilder-out/gang-sheet.png --preview sheetbuilder-out/preview.png`); otherwise a later run packs the previous output as if it were a design.
+4. **Dry run first** with `--dry-run --json --preview sheetbuilder-out/preview.png` to check page count, roll length and warnings without writing print files. Look at the preview image: it is small, shows every page side by side, and outlines each item.
+5. **Write the output** by running the same command without `--dry-run`.
+6. **Report back** in plain words: the output file path(s), page count (or roll length for an auto-height sheet), the size of each image, and every warning. Warn especially about anything under 150 DPI, which may print blurry. Say which choices you made (margin, spacing, rotation, format) so the user can change them.
 
 ## Common jobs
 
