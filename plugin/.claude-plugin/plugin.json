@@ -1,7 +1,7 @@
 {
   "name": "sheetbuilder",
   "version": "0.1.1",
-  "description": "Pack images onto print sheets and rolls (DTF gang sheets, print-and-play cards, sticker sheets) and export a print-ready PDF or PNG, using the SheetBuilder CLI.",
+  "description": "Lay out images on print sheets and rolls with minimal waste: DTF gang sheets for heat press t-shirt transfers, print-and-play card sheets, sticker sheets and labels. Exports print-ready PDF or PNG at real physical size, all on your machine.",
   "author": {
     "name": "Glare Studios",
     "url": "https://sheetbuilder.net"
@@ -12,12 +12,20 @@
   "keywords": [
     "gang sheet",
     "dtf",
+    "dtf transfers",
+    "heat press",
+    "t-shirt printing",
     "print and play",
     "pnp",
+    "card game prototype",
+    "board game",
     "stickers",
+    "sticker sheet",
+    "labels",
     "print layout",
-    "pdf",
-    "imposition"
+    "imposition",
+    "nesting",
+    "pdf"
   ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://sheetbuilder.net/docs#cli",

@@ -1,6 +1,6 @@
 ---
 name: sheetbuilder
-description: Pack images onto print sheets or rolls and export a print-ready PDF or PNG with the SheetBuilder CLI. Use when the user wants a DTF gang sheet, print-and-play (PnP) card, tile or token sheets, sticker sheets, photo prints, or any job that arranges images at real physical sizes (mm or inches) on paper or roll film, including "fit as many as possible", copies per design, bleed or cut spacing, and 22-inch or 13-inch DTF rolls.
+description: Arrange images onto print sheets or rolls with as little waste as possible, and export a print-ready PDF or PNG, using the SheetBuilder CLI. Use whenever the user wants to lay out, pack, nest, gang or impose images for printing, for example a DTF gang sheet (22-inch or 13-inch roll) for heat press transfers on t-shirts, hoodies or tote bags; print-and-play (PnP) or prototype cards, tiles and tokens for a board or card game; sticker sheets; labels; photo prints; or "fit as many as possible on A4/Letter". Handles real physical sizes in mm or inches, copies per design, rotation, spacing for cutting, bleed, and reports print DPI.
 ---
 
 # SheetBuilder: pack images onto print sheets
