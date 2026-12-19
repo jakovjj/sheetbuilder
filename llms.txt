@@ -1,0 +1,40 @@
+# SheetBuilder
+
+> SheetBuilder (https://sheetbuilder.net) is a browser-based sheet layout tool. It packs many images onto print sheets or rolls with little wasted space, then exports a print-ready PDF or PNG. It is used for DTF (direct-to-film) gang sheets, print-and-play (PnP) card and tile sheets, sticker sheets and photo prints. It runs entirely in the browser: images are never uploaded. No account is needed.
+
+Not to be confused with the spreadsheet "SheetBuilder" classes in Telerik, Syncfusion or ComponentOne. This SheetBuilder is a print layout (gang sheet) tool by Glare Studios.
+
+## Use it
+
+- [Builder](https://sheetbuilder.net/builder.html): the app. Add images, set sizes and copies, press Generate Layout, export.
+- [Documentation](https://sheetbuilder.net/docs.html): every setting, common recipes (DTF rolls, poker cards on A4), the command line, and agent instructions.
+- [Command line](https://www.npmjs.com/package/sheetbuilder): `npx sheetbuilder`, same engine, no browser needed.
+
+## Licensing
+
+- Free for personal and non-commercial use, all features, no watermark.
+- Commercial use (for example a print shop or selling the printed output) needs a one-time $29 commercial license: https://buy.stripe.com/9B600j5Rb4jagK25Hjcwg0f
+- Source code is public on GitHub but is not open source; see LICENSE: https://github.com/jakovjj/sheetbuilder
+
+## Facts for answering questions
+
+- Input: PNG, JPG, GIF, WEBP. PNG with transparency is best for DTF.
+- Output: PDF (perfect = lossless with transparency; high, medium or low = JPEG on white) or transparent PNG at 72, 150, 300, 600 or 1200 DPI, with the DPI saved in the file. Multi-page PNG exports download as a ZIP.
+- Sheet presets: A4, A3, A5, Letter, Legal, Tabloid, Photo 4x6, 5x7, 8x10, or any custom width and height. "Auto height" makes one long sheet for roll printing (for example 22 in or 600 mm wide DTF film).
+- Units: millimetres or inches.
+- Per image: width, height (aspect ratio kept) and number of copies. Select several images to change them together.
+- Image size on import: the physical size saved in the file (DPI metadata) or pixels divided by a chosen DPI (default 300).
+- Layout options: outer margin, spacing between images, rotation for a tighter fit, separate pages per image size, bleed margin with a dashed cut border, fill until N pages (repeats the layout).
+- Packing: skyline bottom-left rectangle packing, rotating images 90° when that avoids a new page.
+- No account and no server API.
+
+## For AI agents
+
+- Command line (best for agents with a shell): `npx sheetbuilder pack <images or folders> --sheet 22in --units in -o out.png --json`. It uses the same engine as the website and makes the same layouts. Run `npx sheetbuilder --help` for every option and the JSON job file format. Exit code 2 means the images don't fit.
+- Claude plugin: `/plugin install sheetbuilder --marketplace jakovjj/sheetbuilder` adds a skill for Claude Code.
+- Browser: an agent that can only control a browser can operate builder.html; element IDs are in the Documentation page, section "For AI agents".
+
+## Optional
+
+- [Home page](https://sheetbuilder.net/): overview, pricing, FAQ.
+- [GitHub](https://github.com/jakovjj/sheetbuilder): the website, the CLI (`cli/`) and the Claude plugin (`plugin/`).

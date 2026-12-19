@@ -1,0 +1,50 @@
+{
+  "name": "sheetbuilder",
+  "version": "0.1.0",
+  "description": "Auto-pack images onto print sheets and rolls (DTF gang sheets, print-and-play cards, sticker sheets) and export a print-ready PDF or PNG. Command-line version of sheetbuilder.net.",
+  "keywords": [
+    "gang sheet",
+    "dtf",
+    "direct to film",
+    "print and play",
+    "pnp",
+    "bin packing",
+    "sticker sheet",
+    "imposition",
+    "pdf",
+    "print layout",
+    "cli"
+  ],
+  "homepage": "https://sheetbuilder.net/docs.html#cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jakovjj/sheetbuilder.git",
+    "directory": "cli"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Glare Studios",
+  "type": "module",
+  "bin": {
+    "sheetbuilder": "bin/sheetbuilder.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6"
+  }
+}

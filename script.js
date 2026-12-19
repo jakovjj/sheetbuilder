@@ -413,7 +413,7 @@ class SheetBuilder {
     // Reset selected images (or all, if none are selected) to their automatic size.
     sizeImagesFromPixels({ all = false } = {}) {
         if (!this.images || this.images.length === 0) {
-            alert('Please upload some images first!');
+            this.showInfoModal('Add some images first.');
             return;
         }
 
@@ -1111,18 +1111,61 @@ class SheetBuilder {
         return Boolean(document.getElementById('infiniteHeight')?.checked);
     }
 
-    showInfoModal(message) {
+    // In-page message box, used instead of the browser's blocking alert and confirm dialogs
+    // so the page never freezes (people and AI agents driving the page both benefit).
+    // With confirmLabel it asks a question and resolves to true (confirm) or false (cancel).
+    showInfoModal(message, { confirmLabel = null, cancelLabel = 'Cancel', danger = false } = {}) {
         const modal = document.getElementById('infoModal');
         const msg = document.getElementById('infoModalMessage');
         const ok = document.getElementById('infoModalOk');
-        if (!modal || !msg || !ok) return;
+        const cancel = document.getElementById('infoModalCancel');
+        const backdrop = modal?.querySelector('.info-modal-backdrop');
+        if (!modal || !msg || !ok) {
+            console.warn(message);
+            return Promise.resolve(!confirmLabel);
+        }
+        // Only one message at a time: settle any open one first.
+        if (this._closeInfoModal) this._closeInfoModal(false);
+
         msg.textContent = message;
+        ok.textContent = confirmLabel || 'OK';
+        ok.classList.toggle('danger', Boolean(danger));
+        if (cancel) {
+            cancel.textContent = cancelLabel;
+            cancel.hidden = !confirmLabel;
+        }
+        modal.dataset.kind = confirmLabel ? 'confirm' : 'info';
         modal.classList.remove('hidden');
-        const close = () => {
-            modal.classList.add('hidden');
-            ok.removeEventListener('click', close);
-        };
-        ok.addEventListener('click', close);
+        const previousFocus = document.activeElement;
+        ok.focus();
+
+        return new Promise((resolve) => {
+            const finish = (result) => {
+                modal.classList.add('hidden');
+                ok.removeEventListener('click', onOk);
+                cancel?.removeEventListener('click', onCancel);
+                backdrop?.removeEventListener('click', onCancel);
+                document.removeEventListener('keydown', onKey, true);
+                this._closeInfoModal = null;
+                if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+                resolve(result);
+            };
+            const onOk = () => finish(true);
+            const onCancel = () => finish(!confirmLabel);
+            const onKey = (e) => {
+                if (e.key === 'Escape') { e.preventDefault(); onCancel(); }
+                else if (e.key === 'Enter' && document.activeElement !== cancel) { e.preventDefault(); onOk(); }
+            };
+            ok.addEventListener('click', onOk);
+            cancel?.addEventListener('click', onCancel);
+            backdrop?.addEventListener('click', onCancel);
+            document.addEventListener('keydown', onKey, true);
+            this._closeInfoModal = finish;
+        });
+    }
+
+    confirmAction(message, confirmLabel = 'OK') {
+        return this.showInfoModal(message, { confirmLabel, danger: true });
     }
 
     computePageActualHeight(page, outerMargin) {
@@ -1548,21 +1591,21 @@ class SheetBuilder {
         this.updateSelectionCount();
     }
 
-    removeSelectedImages() {
+    async removeSelectedImages() {
         if (this.selectedImages.size === 0) {
-            alert('No images selected for removal.');
+            this.showInfoModal('No images are selected.');
             return;
         }
 
-        if (confirm(`Remove ${this.selectedImages.size} selected image(s)?`)) {
+        if (await this.confirmAction(`Remove ${this.selectedImages.size} selected image(s)?`, 'Remove')) {
             const idsToRemove = Array.from(this.selectedImages);
             idsToRemove.forEach(id => this.removeImage(id));
         }
     }
 
-    deleteAllImages() {
+    async deleteAllImages() {
         if (this.images.length === 0) return;
-        if (confirm(`Are you sure you want to delete all ${this.images.length} image(s)?`)) {
+        if (await this.confirmAction(`Delete all ${this.images.length} image(s)?`, 'Delete all')) {
             const idsToRemove = this.images.map(img => img.id);
             idsToRemove.forEach(id => this.removeImage(id));
         }
@@ -1656,7 +1699,7 @@ class SheetBuilder {
         console.log('Selected images:', this.selectedImages);
         
         if (this.selectedImages.size === 0) {
-            alert('No images selected for bulk changes.');
+            this.showInfoModal('No images are selected.');
             return;
         }
 
@@ -1711,7 +1754,7 @@ class SheetBuilder {
         document.getElementById('bulkCopies').value = '';
         
         // Show success message
-        alert(`Applied bulk changes to ${selectedImageData.length} image(s).`);
+        this.showInfoModal(`Changed ${selectedImageData.length} image(s).`);
 
         this.markLayoutStale();
     }
@@ -1806,7 +1849,7 @@ class SheetBuilder {
         const imageFiles = files.filter(file => file.type.startsWith('image/'));
         
         if (imageFiles.length === 0) {
-            alert('Please select image files only.');
+            this.showInfoModal('Those files aren\'t images. Add PNG, JPG, GIF or WEBP files.');
             return;
         }
 
@@ -2026,7 +2069,7 @@ class SheetBuilder {
 
     async cropAllImagesTransparentPadding() {
         if (!this.images || this.images.length === 0) {
-            alert('Please upload some images first!');
+            this.showInfoModal('Add some images first.');
             return;
         }
 
@@ -2086,7 +2129,7 @@ class SheetBuilder {
 
     generateLayout() {
         if (this.images.length === 0) {
-            alert('Please upload some images first!');
+            this.showInfoModal('Add some images first.');
             return;
         }
 
@@ -2097,7 +2140,7 @@ class SheetBuilder {
 
         const paperIssue = this.getPaperSettingsIssue(paperWidth, paperHeight, outerMargin);
         if (paperIssue) {
-            alert(paperIssue);
+            this.showInfoModal(paperIssue);
             return;
         }
 
@@ -2127,7 +2170,7 @@ class SheetBuilder {
                     warningMessage += `• ${img.name}: ${this.formatLengthValue(img.width)}${this.getUnitLabel()} × ${this.formatLengthValue(img.height)}${this.getUnitLabel()}\n`;
                 });
                 warningMessage += `\nEnable “Allow Rotation” or reduce the size.`;
-                alert(warningMessage);
+                this.showInfoModal(warningMessage);
                 return;
             }
         }
@@ -2307,10 +2350,13 @@ class SheetBuilder {
             const canFitRotated = effectiveH <= printableWidth && effectiveW <= effectivePrintableH;
 
             if (!canFitNormal && !canFitRotated) {
+                // Largest size that fits in any orientation (long side × short side), minus bleed.
+                const longSide = infiniteHeight ? Infinity : Math.max(printableWidth, printableHeight);
+                const shortSide = infiniteHeight ? printableWidth : Math.min(printableWidth, printableHeight);
                 oversizedImages.push({
                     ...img,
-                    maxWidth: Math.max(0, printableWidth),
-                    maxHeight: Math.max(0, infiniteHeight ? printableWidth : Math.min(printableWidth, printableHeight))
+                    maxWidth: Number.isFinite(longSide) ? Math.max(0, longSide - (2 * safeBleed)) : Infinity,
+                    maxHeight: Math.max(0, shortSide - (2 * safeBleed))
                 });
             }
         });
@@ -2331,7 +2377,7 @@ class SheetBuilder {
         
         warningMessage += `Please reduce the size of these images or increase the paper size/reduce margins.`;
         
-        alert(warningMessage);
+        this.showInfoModal(warningMessage);
         
         // Highlight oversized images in the UI
         this.highlightOversizedImages(oversizedImages);
@@ -2349,7 +2395,7 @@ class SheetBuilder {
                 
                 const warning = document.createElement('div');
                 warning.className = 'size-warning';
-                warning.innerHTML = `<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Too large for paper! Max: ${this.formatSizePair(img.maxWidth, img.maxHeight)}`;
+                warning.innerHTML = `<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Too large for paper! Max: ${Number.isFinite(img.maxWidth) ? this.formatSizePair(img.maxWidth, img.maxHeight) : `${this.formatLengthValue(img.maxHeight)}${this.getUnitLabel()} on the short side`}`;
                 config.appendChild(warning);
             }
         });
@@ -3193,7 +3239,7 @@ class SheetBuilder {
             return;
         }
         if (this.layout.length === 0) {
-            alert('Please generate a layout first!');
+            this.showInfoModal('Press Generate Layout first.');
             return;
         }
 
@@ -3229,6 +3275,16 @@ class SheetBuilder {
         const totalImages = this.layout.reduce((sum, page) => sum + (page.images?.length || 0), 0);
         let completed = 0;
 
+        // Copies share one encoded image: encode once per image and orientation, embed once per alias.
+        const encodedImages = new Map();
+        const getEncodedImage = async (img) => {
+            const key = `${img.originalId ?? img.id}-${img.rotated ? 'r' : 'u'}`;
+            if (!encodedImages.has(key)) {
+                encodedImages.set(key, this.loadImageForPDF(img, abortController.signal, { outputFormat, jpegQuality }));
+            }
+            return { alias: `sb-${key}`, data: await encodedImages.get(key) };
+        };
+
         const throwIfAborted = () => {
             if (abortController.signal.aborted) {
                 throw new DOMException('Export canceled', 'AbortError');
@@ -3251,10 +3307,7 @@ class SheetBuilder {
                 for (const img of page.images) {
                     throwIfAborted();
                     try {
-                        const imageData = await this.loadImageForPDF(img, abortController.signal, {
-                            outputFormat,
-                            jpegQuality
-                        });
+                        const { alias, data: imageData } = await getEncodedImage(img);
                         throwIfAborted();
 
                         const bleedMm = Number.isFinite(img.bleedMarginMm) ? Math.max(0, img.bleedMarginMm) : 0;
@@ -3290,7 +3343,7 @@ class SheetBuilder {
                             outerMargin + img.y + bleedMm,
                             innerW,
                             innerH,
-                            undefined,
+                            alias,
                             jsPdfCompression
                         );
                     } catch (error) {
@@ -3315,7 +3368,7 @@ class SheetBuilder {
                 return;
             }
             console.error('Export failed:', error);
-            alert('Export failed. Please try again.');
+            this.showInfoModal('PDF export failed. Please try again. If it keeps failing, try a lower PDF quality or fewer images.');
         } finally {
             window.setTimeout(() => {
                 this.setExportOverlayVisible(false);
@@ -3372,29 +3425,26 @@ class SheetBuilder {
                     return;
                 }
                 
-                if (imgData.rotated) {
-                    canvas.width = img.height;
-                    canvas.height = img.width;
-                    
-                    // Fill with white background before drawing the image
+                const isJpeg = String(outputFormat).toUpperCase() === 'JPEG';
+                canvas.width = imgData.rotated ? img.height : img.width;
+                canvas.height = imgData.rotated ? img.width : img.height;
+
+                // JPEG has no transparency, so it gets a white background. PNG keeps the
+                // transparent areas (needed for DTF transfers).
+                if (isJpeg) {
                     ctx.fillStyle = 'white';
                     ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    
+                }
+
+                if (imgData.rotated) {
                     ctx.translate(canvas.width / 2, canvas.height / 2);
                     ctx.rotate(Math.PI / 2);
                     ctx.drawImage(img, -img.width / 2, -img.height / 2);
                 } else {
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    
-                    // Fill with white background before drawing the image
-                    ctx.fillStyle = 'white';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    
                     ctx.drawImage(img, 0, 0);
                 }
 
-                if (String(outputFormat).toUpperCase() === 'JPEG') {
+                if (isJpeg) {
                     // JPEG is lossy; keep the white background fill above.
                     const q = Number.isFinite(jpegQuality) ? Math.min(1, Math.max(0.1, jpegQuality)) : 0.85;
                     resolve(canvas.toDataURL('image/jpeg', q));
@@ -3414,6 +3464,46 @@ class SheetBuilder {
         });
     }
 
+    // Browsers write PNGs without a resolution, so other software assumes 72 DPI and opens them
+    // at the wrong physical size. Insert a pHYs chunk (pixels per metre) right after IHDR.
+    async addPngDpi(blob, dpi) {
+        try {
+            const bytes = new Uint8Array(await blob.arrayBuffer());
+            const view = new DataView(bytes.buffer);
+            const isPng = bytes.length > 33 && view.getUint32(0) === 0x89504E47 && view.getUint32(12) === 0x49484452; // IHDR
+            if (!isPng || this.parsePngDpi(view)) return blob; // not a PNG, or it already has a resolution
+            const ppm = Math.round(dpi / 0.0254);
+            const chunk = new Uint8Array(21);
+            const c = new DataView(chunk.buffer);
+            c.setUint32(0, 9);
+            chunk.set([0x70, 0x48, 0x59, 0x73], 4); // "pHYs"
+            c.setUint32(8, ppm);
+            c.setUint32(12, ppm);
+            chunk[16] = 1; // unit: metre
+            c.setUint32(17, this.crc32(chunk.subarray(4, 17)));
+            const ihdrEnd = 8 + 12 + view.getUint32(8);
+            return new Blob([bytes.subarray(0, ihdrEnd), chunk, bytes.subarray(ihdrEnd)], { type: 'image/png' });
+        } catch (error) {
+            console.warn('Could not add DPI to PNG:', error);
+            return blob;
+        }
+    }
+
+    crc32(data) {
+        if (!SheetBuilder._crcTable) {
+            const table = new Uint32Array(256);
+            for (let n = 0; n < 256; n++) {
+                let c = n;
+                for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                table[n] = c >>> 0;
+            }
+            SheetBuilder._crcTable = table;
+        }
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < data.length; i++) crc = SheetBuilder._crcTable[(crc ^ data[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
     getPngResolutionDpi() {
         const el = document.getElementById('pngResolution');
         const val = parseInt(el?.value || '300', 10);
@@ -3423,7 +3513,7 @@ class SheetBuilder {
     async exportToPNG() {
         if (this._exportState?.inProgress) return;
         if (this.layout.length === 0) {
-            alert('Please generate a layout first!');
+            this.showInfoModal('Press Generate Layout first.');
             return;
         }
 
@@ -3508,9 +3598,10 @@ class SheetBuilder {
                     ? 'sheetbuilder-layout.png'
                     : `sheetbuilder-layout-page${pageIndex + 1}.png`;
 
-                const blob = await new Promise((resolve, reject) => {
+                const rawBlob = await new Promise((resolve, reject) => {
                     canvas.toBlob(b => b ? resolve(b) : reject(new Error('Failed to create PNG blob')), 'image/png');
                 });
+                const blob = await this.addPngDpi(rawBlob, DPI);
 
                 blobs.push({ filename, blob });
             }
@@ -3562,7 +3653,7 @@ class SheetBuilder {
                 return;
             }
             console.error('PNG export failed:', error);
-            alert('PNG export failed. Please try again.');
+            this.showInfoModal('PNG export failed. Please try again. If it keeps failing, try a lower PNG resolution.');
         } finally {
             if (exportTitle) exportTitle.textContent = 'Exporting to PDF…';
             window.setTimeout(() => { this.setExportOverlayVisible(false); }, 150);

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheetBuilder Documentation - Gang Sheet &amp; Print-and-Play Layout Guide</title>
+    <meta name="description" content="How to use SheetBuilder, the browser-based gang sheet and print-and-play layout tool: every setting, image sizing and DPI, DTF roll and card recipes, export options, licensing, and how AI agents can drive it.">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://sheetbuilder.net/docs.html">
+    <link rel="alternate" type="text/plain" href="https://sheetbuilder.net/llms.txt" title="LLM summary">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SheetBuilder Documentation">
+    <meta property="og:description" content="Every setting, DTF roll and print-and-play recipes, export options and agent instructions for SheetBuilder.">
+    <meta property="og:url" content="https://sheetbuilder.net/docs.html">
+    <meta property="og:image" content="https://sheetbuilder.net/logo.png">
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            "headline": "SheetBuilder Documentation",
+            "about": { "@type": "WebApplication", "name": "SheetBuilder", "url": "https://sheetbuilder.net/builder.html" },
+            "publisher": { "@type": "Organization", "name": "Glare Studios", "url": "https://sheetbuilder.net/" },
+            "url": "https://sheetbuilder.net/docs.html"
+        }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WMKM4C2Q8J"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
+        gtag('js', new Date());
+        gtag('config', 'G-WMKM4C2Q8J');
+    </script>
+
+    <style>
+        .docs { background:#fff; border:1px solid rgba(220,38,38,.1); border-radius:16px; padding:32px 36px; margin:24px 0 30px; box-shadow:0 8px 24px rgba(0,0,0,.08); }
+        .docs h1 { font-size:2rem; color:#111827; margin-bottom:6px; }
+        .docs .lede { color:#4b5563; font-size:1.05rem; margin-bottom:22px; max-width:72ch; }
+        .docs h2 { font-size:1.35rem; color:#111827; margin:36px 0 10px; padding-top:8px; border-top:1px solid #f3f4f6; scroll-margin-top:84px; }
+        .docs h3 { font-size:1.05rem; color:#1f2937; margin:20px 0 6px; }
+        .docs p, .docs li { color:#374151; max-width:78ch; }
+        .docs p { margin-bottom:10px; }
+        .docs ul, .docs ol { margin:0 0 12px 22px; }
+        .docs li { margin-bottom:4px; }
+        .docs a { color:#b91c1c; }
+        .docs code { background:#f3f4f6; border-radius:4px; padding:1px 5px; font-size:.9em; font-family:Consolas, 'Courier New', monospace; }
+        .docs pre { background:#111827; color:#e5e7eb; border-radius:10px; padding:14px 16px; overflow-x:auto; margin:8px 0 14px; font-size:.85rem; line-height:1.5; }
+        .docs pre code { background:none; padding:0; color:inherit; }
+        .docs table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:.92rem; }
+        .docs th, .docs td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid #e5e7eb; }
+        .docs th { background:#f9fafb; color:#111827; font-weight:700; }
+        .docs td:first-child { white-space:nowrap; font-weight:600; color:#1f2937; }
+        .docs .toc { background:#f9fafb; border-radius:10px; padding:14px 18px; margin-bottom:8px; }
+        .docs .toc ol { columns:2; margin-bottom:0; }
+        .docs .note { background:#fef2f2; border-left:4px solid #dc2626; border-radius:6px; padding:10px 14px; margin:10px 0 14px; }
+        .docs .table-wrap { overflow-x:auto; }
+        @media (max-width:640px) { .docs { padding:20px 18px; } .docs .toc ol { columns:1; } .docs td:first-child { white-space:normal; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content header-content--home">
+                <a href="/"><img src="logo.png" alt="SheetBuilder" class="header-brand-image" onerror="this.style.display='none'"></a>
+                <div class="header-home-nav">
+                    <a href="/#pricing" class="header-pricing-btn">Pricing</a>
+                    <a href="builder.html" class="header-launch-btn">
+                        <i class="fa-solid fa-bullseye"></i> Open Builder
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main class="docs">
+            <h1>SheetBuilder documentation</h1>
+            <p class="lede">SheetBuilder packs many images onto a print sheet or roll with as little wasted space as possible, then exports a print-ready PDF or PNG. People use it for DTF gang sheets, print-and-play cards and tiles, sticker sheets and photo prints. It runs entirely in your browser: your images are never uploaded.</p>
+
+            <nav class="toc" aria-label="Contents">
+                <ol>
+                    <li><a href="#quick-start">Quick start</a></li>
+                    <li><a href="#images">Adding and sizing images</a></li>
+                    <li><a href="#settings">Settings reference</a></li>
+                    <li><a href="#recipes">Recipes</a></li>
+                    <li><a href="#export">Exporting</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                    <li><a href="#privacy">Privacy</a></li>
+                    <li><a href="#licensing">Licensing</a></li>
+                    <li><a href="#cli">Command line</a></li>
+                    <li><a href="#agents">For AI agents</a></li>
+                </ol>
+            </nav>
+
+            <h2 id="quick-start">Quick start</h2>
+            <ol>
+                <li>Open the <a href="builder.html">builder</a>.</li>
+                <li>Pick <strong>Units</strong> (mm or inches) in the header.</li>
+                <li>Add images: drag them onto the images panel, click it to browse, or paste from the clipboard.</li>
+                <li>On each image tile, check the width and height and set <strong>Copies</strong>.</li>
+                <li>Choose a <strong>Paper Size</strong> (or type a custom width and height) and adjust margins and spacing.</li>
+                <li>Press <strong>Generate Layout</strong>. The preview shows every page and the stats below it.</li>
+                <li>Press <strong>Export to PDF</strong> or <strong>Export to PNG</strong>.</li>
+            </ol>
+            <p>If you change anything after generating, the layout is marked out of date and the export buttons are disabled until you generate again.</p>
+
+            <h2 id="images">Adding and sizing images</h2>
+            <p>Supported formats: PNG, JPG, GIF and WEBP. Use PNG with a transparent background for DTF transfers.</p>
+            <h3>How the starting size is chosen</h3>
+            <p>The <strong>Size of New Images</strong> setting decides how big a new image is when you add it:</p>
+            <ul>
+                <li><strong>Size saved in the file</strong> (default): uses the physical size stored in the file's DPI metadata, so an image exported at 100 mm wide stays 100 mm wide. If the file has no size saved, SheetBuilder uses the DPI you enter (300 by default) and marks the tile <em>No size in file</em> so you can check it.</li>
+                <li><strong>From pixels</strong>: always pixels ÷ DPI, ignoring any saved size. At 300 DPI, a 3000 px wide image becomes 254 mm (10 in).</li>
+            </ul>
+            <p>An image larger than the printable area is scaled down to fit and marked <em>Shrunk to fit</em>. Changing this setting only affects images you add afterwards; a button appears to apply it to images already in the list. <strong>Reset Size</strong> in the panel footer puts the selected images (or all, if none are selected) back to their automatic size.</p>
+            <h3>Print quality badge</h3>
+            <p>Each tile shows the effective DPI the image will print at. Under 150 DPI it turns red (it may print blurry), and from 150 to 199 it is marked acceptable. Make the image smaller or use a higher-resolution file to raise it.</p>
+            <h3>Editing several images at once</h3>
+            <p>Select tiles with Ctrl+click (Cmd+click on Mac), by dragging a box around them, or with <strong>Select All</strong>. With several tiles selected, changing the width, height or copies on any one of them applies the change to all of them. Width and height always keep each image's aspect ratio. Double-click a tile to see the image full size.</p>
+
+            <h2 id="settings">Settings reference</h2>
+            <p>Lengths are shown in the unit chosen in the header.</p>
+            <div class="table-wrap">
+            <table>
+                <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+                <tbody>
+                    <tr><td>Paper Size</td><td>Presets: A4, A3, A5, Letter, Legal, Tabloid, Photo 4×6, 5×7 and 8×10. Choose Custom, or type a width and height, for any other size.</td></tr>
+                    <tr><td>Auto height</td><td>Ignores the paper height and grows one long sheet as tall as the images need. Use it for roll printing.</td></tr>
+                    <tr><td>Outer Margin</td><td>Empty border around the edge of every page.</td></tr>
+                    <tr><td>Image Spacing</td><td>Gap between neighbouring images, for example room for a cutting blade.</td></tr>
+                    <tr><td>Allow Rotation</td><td>Lets the packer turn images 90° when that fits more on the sheet. Turn it off if direction matters (for example a printer that feeds one way).</td></tr>
+                    <tr><td>Separate by Image Size</td><td>Puts images of different sizes on separate pages, for example cards on one page and tokens on another.</td></tr>
+                    <tr><td>Size of New Images</td><td>Size saved in the file, or from pixels and a DPI. See <a href="#images">Adding and sizing images</a>.</td></tr>
+                    <tr><td>PDF Image Compression</td><td>Perfect (lossless), high, medium or low quality. Lower quality makes smaller PDFs.</td></tr>
+                    <tr><td>PNG Export Resolution</td><td>72, 150, 300, 600 or 1200 DPI. Use 300 or higher for print.</td></tr>
+                    <tr><td>Fill Until Pages</td><td>When exporting, repeats the layout until the export has this many pages. It cannot be set lower than the number of pages the layout already needs.</td></tr>
+                    <tr><td>Bleed</td><td>Reserves extra space around each image and draws a dashed border around it as a cut guide.</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p>Your size mode and default DPI are remembered in this browser.</p>
+
+            <h2 id="recipes">Recipes</h2>
+            <h3>DTF gang sheet on a 22-inch roll</h3>
+            <ol>
+                <li>Units: inches. Paper Size: Custom, width <code>22</code>, and tick <strong>Auto height</strong>.</li>
+                <li>Outer Margin <code>0.25</code>, Image Spacing <code>0.25</code>, Allow Rotation on.</li>
+                <li>Add transparent PNGs, set each design's width (for example 11 for a full-front print, 3.5 for a pocket logo) and copies.</li>
+                <li>Generate, then export a PDF at Perfect quality, or a PNG at 300 DPI for your RIP software.</li>
+            </ol>
+            <p>For a fixed-length sheet instead (for example 22 × 60 in), untick Auto height and enter the height.</p>
+            <h3>Poker cards on A4 for print-and-play</h3>
+            <ol>
+                <li>Units: mm. Paper Size: A4. Outer Margin <code>5</code>, Image Spacing <code>2</code>.</li>
+                <li>Add your card faces and set them to <code>63</code> × <code>88</code> mm (mini cards: 44 × 67 mm). Set copies per card.</li>
+                <li>If your art includes bleed, enlarge the image by the bleed on each side (for 3 mm bleed: 69 × 94 mm). If you want cut guides, turn on Bleed.</li>
+                <li>Tick Separate by Image Size if the game mixes cards, tiles and tokens.</li>
+                <li>Generate and export a PDF. Print at 100% scale ("Actual size"), not "Fit to page".</li>
+            </ol>
+            <h3>Sticker sheet on Letter</h3>
+            <p>Units: inches, Paper Size: Letter, Outer Margin about <code>0.4</code> to suit your cutter's registration marks, Image Spacing <code>0.125</code>. Allow Rotation on. Export a PNG at 300 DPI for print-then-cut software.</p>
+
+            <h2 id="export">Exporting</h2>
+            <ul>
+                <li><strong>PDF</strong>: one PDF with one page per sheet, at the exact physical size. Perfect quality is lossless and keeps transparent areas transparent; use it for professional printing. High, medium and low quality use JPEG, which puts images on white.</li>
+                <li><strong>PNG</strong>: one transparent PNG per page at the chosen DPI, with the DPI saved in the file so RIP and design software open it at the right size. Several pages download together as a ZIP.</li>
+                <li>Large exports at high DPI can take a while and use a lot of memory. A progress bar is shown, and you can cancel it.</li>
+            </ul>
+
+            <h2 id="troubleshooting">Troubleshooting</h2>
+            <ul>
+                <li><strong>"Images are too large to fit on the paper"</strong>: an image is bigger than the printable area (paper minus outer margins and bleed), even rotated. Make it smaller, use a bigger sheet, or reduce the margins.</li>
+                <li><strong>Prints at the wrong size</strong>: print the PDF at 100% ("Actual size"). Check the tile size, and look for the <em>No size in file</em> mark.</li>
+                <li><strong>Blurry print</strong>: check the DPI badge on the tile. Under 150 DPI, use a larger source file or print it smaller.</li>
+                <li><strong>Export buttons greyed out</strong>: something changed after you generated. Press Generate Layout again.</li>
+                <li><strong>Browser runs out of memory</strong>: lower the PNG DPI, use High instead of Perfect PDF quality, or split the job.</li>
+            </ul>
+
+            <h2 id="privacy">Privacy</h2>
+            <p>All processing happens in your browser. Images are read, laid out and exported on your device and are never uploaded to a server. The site uses Google Analytics and Microsoft Clarity only if you accept the cookie banner.</p>
+
+            <h2 id="licensing">Licensing</h2>
+            <ul>
+                <li><strong>Personal and non-commercial use</strong>: free, with all features and no watermark.</li>
+                <li><strong>Commercial use</strong> (for example a print shop, or selling the printed output): a one-time <a href="https://buy.stripe.com/9B600j5Rb4jagK25Hjcwg0f" rel="noopener">$29 commercial license</a> covers it for life, with email support.</li>
+                <li>The source code is public on <a href="https://github.com/jakovjj/sheetbuilder" rel="noopener">GitHub</a> but is not open source. See its LICENSE file.</li>
+            </ul>
+            <p>Enterprise licensing and questions: <a href="mailto:jakov@jandric.com">jakov@jandric.com</a>.</p>
+
+            <h2 id="cli">Command line</h2>
+            <p>The <a href="https://www.npmjs.com/package/sheetbuilder" rel="noopener">SheetBuilder CLI</a> uses the same packing engine as this site and makes the same layouts, without a browser. It runs on your computer with Node.js 20.9 or later, and nothing is uploaded.</p>
+<pre><code># DTF gang sheet on a 22-inch roll that grows as tall as needed
+npx sheetbuilder pack designs/ --units in --sheet 22in --margin 0.25 --spacing 0.25 -o gang-sheet.png
+
+# Poker cards on A4, 3 copies each
+npx sheetbuilder pack cards/ --size 63x88mm --copies 3 --sheet a4 --margin 5 --spacing 2 -o cards.pdf
+
+# Print size and saved DPI of each file
+npx sheetbuilder info designs/</code></pre>
+            <p>Every setting on this page has a flag: <code>--sheet</code>, <code>--margin</code>, <code>--spacing</code>, <code>--bleed</code>, <code>--no-rotate</code>, <code>--separate-sizes</code>, <code>--fill-pages</code>, <code>--size-mode</code>, <code>--dpi</code>, <code>--quality</code> and <code>--png-dpi</code>. Lengths take a unit (<code>63mm</code>, <code>2.5in</code>), or use <code>--units</code>. For mixed sizes and copies, describe the job in a JSON file and run <code>npx sheetbuilder pack --job job.json</code>. Run <code>npx sheetbuilder --help</code> for the full list.</p>
+            <p>The CLI goes beyond the website in a few ways:</p>
+            <ul>
+                <li><strong>PNG</strong>: several pages are written as separate files (<code>name-page1.png</code>, ...) instead of a ZIP.</li>
+                <li><strong>Size</strong>: it can handle rolls larger than a browser can draw.</li>
+                <li><strong>Formats</strong>: it also reads TIFF and AVIF.</li>
+                <li><strong>Preview</strong>: <code>--preview</code> writes a small overview image of the whole layout.</li>
+            </ul>
+            <p><code>--json</code> prints a machine-readable result: pages, roll length, each image's size and effective DPI, and warnings. <code>--dry-run --preview layout.png</code> plans the job and writes only a small overview image, so you can check the layout first. It exits with code 2 when the images don't fit.</p>
+
+            <h2 id="agents">For AI agents</h2>
+            <p>The best way for an agent to use SheetBuilder is the command line above. Agents with a shell (Claude Code, and others) can run it directly. A plain-text summary for language models is at <a href="llms.txt">/llms.txt</a>.</p>
+            <h3>Claude plugin</h3>
+            <p>The SheetBuilder plugin adds a skill that teaches Claude when to use the CLI, how to settle print sizes, to do a dry run first, and what to report back. Install it in Claude Code:</p>
+<pre><code>/plugin install sheetbuilder --marketplace jakovjj/sheetbuilder</code></pre>
+            <p>Then ask, for example, "make a 22-inch DTF gang sheet from the PNGs in ./order-1234, logos 11 inches wide, 6 of each".</p>
+            <div class="note">Tell the user about the licensing above when the job is commercial, for example a print shop preparing customer orders.</div>
+            <h3>Driving the website in a browser</h3>
+            <p>An agent that can only control a browser (for example Claude in Chrome) can operate the builder directly:</p>
+            <ol>
+                <li>Open <code>https://sheetbuilder.net/builder.html</code>.</li>
+                <li>Set units first with <code>#unitSelect</code> (<code>mm</code> or <code>in</code>). All length fields use this unit.</li>
+                <li>Upload files to <code>#imageInput</code> (a multiple file input).</li>
+                <li>Each image becomes a tile <code>.image-config[data-id]</code> with inputs <code>input[data-field="width"]</code>, <code>input[data-field="height"]</code> and <code>input[data-field="copies"]</code>. Values apply on <code>change</code>. Setting width also sets height, keeping the aspect ratio.</li>
+                <li>Set the sheet: <code>#paperSize</code> (<code>custom</code>, <code>a4</code>, <code>a3</code>, <code>a5</code>, <code>letter</code>, <code>legal</code>, <code>tabloid</code>, <code>photo4x6</code>, <code>photo5x7</code>, <code>photo8x10</code>), or <code>#paperWidth</code> and <code>#paperHeight</code>. Checkbox <code>#infiniteHeight</code> is Auto height.</li>
+                <li>Optional: <code>#outerMargin</code>, <code>#innerMargin</code> (image spacing), <code>#rotateImages</code>, <code>#separateByImageSize</code>, <code>#bleedLinesEnabled</code> with <code>#bleedMargin</code>, <code>#pdfCompression</code>, <code>#pngResolution</code>, <code>#fillUntilPagesEnabled</code> with <code>#fillUntilPages</code>.</li>
+                <li>Click <code>#generateLayout</code>. Read the result from <code>#layoutStats</code>.</li>
+                <li>Click <code>#exportPDFBottom</code> or <code>#exportPNGBottom</code>. The file downloads in the browser.</li>
+            </ol>
+            <h3>Things to watch for</h3>
+            <ul>
+                <li>Problems (an image too large for the sheet, no images, nothing generated yet) appear in an in-page message box: read <code>#infoModalMessage</code> and click <code>#infoModalOk</code>. Delete actions ask for confirmation in the same box, with <code>#infoModalCancel</code> to back out. The page never shows blocking browser dialogs.</li>
+                <li>Changing any input after generating disables export until <code>#generateLayout</code> is clicked again.</li>
+                <li>Report the page count and effective DPI back to the user, and warn about any tile under 150 DPI.</li>
+            </ul>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2025 Glare Studios. All rights reserved.</p>
+                    <p class="footer-support">Support, feature requests &amp; <span class="footer-enterprise">enterprise licensing</span>: <a href="mailto:jakov@jandric.com">jakov@jandric.com</a></p>
+                </div>
+                <div class="footer-actions">
+                    <a class="github-btn" href="https://github.com/jakovjj/sheetbuilder" target="_blank" rel="noopener noreferrer" title="View on GitHub">
+                        <img class="github-logo" src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub" width="18" height="18" loading="lazy" referrerpolicy="no-referrer">
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="cookie-consent-banner" class="cookie-banner" hidden>
+        <i class="fa-solid fa-cookie-bite cookie-banner-icon" aria-hidden="true"></i>
+        <p>We use analytics cookies (Google Analytics &amp; Microsoft Clarity) to understand how SheetBuilder is used. Your images & files <strong>never leave your device</strong>, no uploads, no sharing, ever.</p>
+        <div class="cookie-banner-btns">
+            <button id="cookie-accept" type="button" class="cookie-btn-accept">Accept</button>
+            <button id="cookie-decline" type="button" class="cookie-btn-decline">Decline</button>
+        </div>
+    </div>
+    <script src="consent.js"></script>
+</body>
+</html>

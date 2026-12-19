@@ -327,11 +327,14 @@
     </div>
 
     <!-- Info/Conflict Modal -->
-    <div id="infoModal" class="info-modal hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div id="infoModal" class="info-modal hidden" role="alertdialog" aria-modal="true" aria-label="Message" aria-describedby="infoModalMessage">
         <div class="info-modal-backdrop"></div>
         <div class="info-modal-content">
             <p id="infoModalMessage"></p>
-            <button id="infoModalOk" class="action-btn primary" type="button">OK</button>
+            <div class="info-modal-actions">
+                <button id="infoModalCancel" class="action-btn secondary" type="button" hidden>Cancel</button>
+                <button id="infoModalOk" class="action-btn primary" type="button">OK</button>
+            </div>
         </div>
     </div>
 

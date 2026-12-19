@@ -11,6 +11,7 @@
     <meta name="author" content="Glare Studios">
 
     <link rel="canonical" href="https://sheetbuilder.net/">
+    <link rel="alternate" type="text/plain" href="https://sheetbuilder.net/llms.txt" title="LLM summary">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -66,10 +67,13 @@
                 "Works entirely in the browser, no uploads to server"
             ],
             "screenshot": "https://sheetbuilder.net/logo.png",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "offers": [
+                { "@type": "Offer", "name": "Personal", "description": "Free for personal and non-commercial use", "price": "0", "priceCurrency": "USD" },
+                { "@type": "Offer", "name": "Commercial", "description": "One-time lifetime license for commercial use", "price": "29", "priceCurrency": "USD", "url": "https://buy.stripe.com/9B600j5Rb4jagK25Hjcwg0f" }
+            ],
             "publisher": { "@type": "Organization", "name": "Glare Studios", "url": "https://sheetbuilder.net/" },
             "isAccessibleForFree": true,
-            "license": "https://opensource.org/licenses/MIT"
+            "license": "https://github.com/jakovjj/sheetbuilder/blob/main/LICENSE"
         }
     </script>
     <script type="application/ld+json">
@@ -90,7 +94,7 @@
                     "name": "Is SheetBuilder free to use?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes, SheetBuilder is completely free and open source. There is no account, subscription, or watermark. You can use it as many times as you like."
+                        "text": "Yes, for personal and non-commercial use: every feature, no account, no subscription and no watermark, as often as you like. Commercial use, such as a print shop or selling the printed output, needs a one-time $29 lifetime license."
                     }
                 },
                 {
@@ -144,6 +148,7 @@
             <div class="header-content header-content--home">
                 <img src="logo.png" alt="SheetBuilder" class="header-brand-image" onerror="this.style.display='none'">
                 <div class="header-home-nav">
+                    <a href="docs.html" class="header-pricing-btn">Docs</a>
                     <a href="#pricing" class="header-pricing-btn">Pricing</a>
                     <a href="builder.html" class="header-launch-btn">
                         <i class="fa-solid fa-bullseye"></i> Open Builder
@@ -158,15 +163,15 @@
             <section class="hero-section">
                 <h1 class="hero-title">Auto-Pack Sheet Layout Builder</h1>
                 <p class="hero-subtitle">For DTF gang sheets, print-and-play cards, sticker sheets &amp; more</p>
-                <p class="hero-desc">Upload your images, set sizes and copy counts, and SheetBuilder <strong>automatically packs everything onto a print-ready sheet</strong> with zero wasted space. <strong>No account, no uploads, no cost.</strong> Works for any sheet-based print job.</p>
+                <p class="hero-desc">Upload your images, set sizes and copy counts, and SheetBuilder <strong>automatically packs everything onto a print-ready sheet</strong> with zero wasted space. <strong>No account, no uploads, free for personal use.</strong> Works for any sheet-based print job.</p>
                 <div class="hero-cta-row">
                     <a href="builder.html" class="cta-btn">
                         <i class="fa-solid fa-bullseye"></i> Build a Sheet
                     </a>
                 </div>
                 <ul class="hero-pills">
-                    <li><i class="fa-solid fa-check"></i> Free forever</li>
-                    <li><i class="fa-solid fa-check"></i> Open-source</li>
+                    <li><i class="fa-solid fa-check"></i> Free for personal use</li>
+                    <li><i class="fa-solid fa-check"></i> No subscription</li>
                     <li><i class="fa-solid fa-check"></i> No account required</li>
                     <li><i class="fa-solid fa-check"></i> Runs entirely in your browser</li>
                     <li><i class="fa-solid fa-check"></i> Export to PDF or PNG up to 1200 DPI</li>
@@ -180,7 +185,7 @@
                             <span class="feature-icon" aria-hidden="true"><i class="fa-solid fa-puzzle-piece"></i></span>
                             <h3>Smart Auto-Packing Layout</h3>
                         </div>
-                        <p>Our bin-packing algorithm <strong>automatically arranges all your DTF designs</strong> onto the sheet for maximum coverage. It optionally rotates images to squeeze more transfers per sheet, just like professional gang sheet layout software, but completely free.</p>
+                        <p>Our bin-packing algorithm <strong>automatically arranges all your DTF designs</strong> onto the sheet for maximum coverage. It optionally rotates images to squeeze more transfers per sheet, just like professional gang sheet layout software, but free for personal use.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-card-header">
@@ -283,7 +288,7 @@
                     </div>
                     <div class="faq-item">
                         <h3>Is SheetBuilder free to use?</h3>
-                        <p>Yes. SheetBuilder is completely free, with no account, no subscription, and no watermark. It's also open source. You can use it as many times as you like to build gang sheets for personal or commercial DTF printing work. There's no hidden cost or trial limit.</p>
+                        <p>Yes, for personal and non-commercial use: every feature, no account, no subscription and no watermark, as often as you like. Commercial use, such as a print shop or selling the printed output, needs a one-time <a href="https://buy.stripe.com/9B600j5Rb4jagK25Hjcwg0f" target="_blank" rel="noopener noreferrer">$29 lifetime license</a>. There are no trial limits.</p>
                     </div>
                     <div class="faq-item">
                         <h3>How is SheetBuilder different from other free DTF gang sheet makers?</h3>

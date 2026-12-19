@@ -2314,7 +2314,7 @@ body.shift-selecting .select-checkbox {
     background: #fff;
     border-radius: 10px;
     padding: 28px 32px 24px;
-    max-width: 360px;
+    max-width: 460px;
     width: 90vw;
     box-shadow: 0 8px 32px rgba(0,0,0,0.18);
     display: flex;
@@ -2328,6 +2328,27 @@ body.shift-selecting .select-checkbox {
     font-size: 0.97rem;
     line-height: 1.5;
     color: var(--text-primary, #222);
+    white-space: pre-line;
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+.info-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.info-modal-actions [hidden] {
+    display: none !important;
+}
+
+.info-modal-content .action-btn.danger {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #fff;
 }
 
 .info-modal-content .action-btn {

@@ -1,0 +1,20 @@
+{
+  "name": "sheetbuilder",
+  "owner": {
+    "name": "Glare Studios"
+  },
+  "metadata": {
+    "description": "SheetBuilder: pack images onto print sheets and export print-ready PDFs and PNGs.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "sheetbuilder",
+      "source": "./plugin",
+      "description": "Pack images onto print sheets and rolls (DTF gang sheets, print-and-play cards, sticker sheets) and export a print-ready PDF or PNG.",
+      "version": "0.1.0",
+      "homepage": "https://sheetbuilder.net/docs.html#cli",
+      "keywords": ["gang sheet", "dtf", "print and play", "stickers", "print layout"]
+    }
+  ]
+}
