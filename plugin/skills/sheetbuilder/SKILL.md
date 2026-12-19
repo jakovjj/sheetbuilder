@@ -10,12 +10,12 @@ SheetBuilder lays out images at their real print size on a sheet or roll with li
 Run it with npx (Node.js 20.9 or later):
 
 ```sh
-npx -y sheetbuilder@0 --help
+npx -y sheetbuilder@0.1.0 --help
 ```
 
 ## Workflow
 
-1. **Inspect the files.** `npx -y sheetbuilder@0 info <files or folders> --units in --json` gives each file's pixel size, saved DPI, transparency and natural print size, plus a summary of files with no transparency, no saved DPI, or a 72-96 DPI web export.
+1. **Inspect the files.** `npx -y sheetbuilder@0.1.0 info <files or folders> --units in --json` gives each file's pixel size, saved DPI, transparency and natural print size, plus a summary of files with no transparency, no saved DPI, or a 72-96 DPI web export.
 2. **Settle the physical size of each image.** This is the decision that matters most. Use the size the user gave. Otherwise use the size saved in the file (the default), but check it: a file saved at 72 DPI usually means a web export, not an intended size. If the size is unclear, ask, for example "How wide should the chest logo print?". Never guess silently for a paid print run.
 3. **Dry run first** with `--dry-run --json --preview layout-preview.png` to check page count, roll length and warnings without writing print files. Look at the preview image: it is small, shows every page side by side, and outlines each item.
 4. **Write the output** by running the same command without `--dry-run`.
@@ -26,7 +26,7 @@ npx -y sheetbuilder@0 --help
 DTF gang sheet on a 22-inch roll, every design 4 in wide, 3 of each (one sheet that grows as tall as needed, transparent PNG for the RIP):
 
 ```sh
-npx -y sheetbuilder@0 pack designs/ --units in --sheet 22in --margin 0.25 --spacing 0.25 --width 4 --copies 3 --png-dpi 300 -o gang-sheet.png
+npx -y sheetbuilder@0.1.0 pack designs/ --units in --sheet 22in --margin 0.25 --spacing 0.25 --width 4 --copies 3 --png-dpi 300 -o gang-sheet.png
 ```
 
 For a fixed sheet length, give both sides, e.g. `--sheet 22x60in`.
@@ -34,7 +34,7 @@ For a fixed sheet length, give both sides, e.g. `--sheet 22x60in`.
 Poker cards on A4 for print-and-play, 3 copies of each, ready to cut:
 
 ```sh
-npx -y sheetbuilder@0 pack cards/ --size 63x88mm --copies 3 --sheet a4 --margin 5 --spacing 2 -o cards.pdf
+npx -y sheetbuilder@0.1.0 pack cards/ --size 63x88mm --copies 3 --sheet a4 --margin 5 --spacing 2 -o cards.pdf
 ```
 
 Mini cards are 44x67mm, tarot 70x120mm. Tell the user to print the PDF at 100% ("Actual size"), not "Fit to page".
@@ -42,10 +42,10 @@ Mini cards are 44x67mm, tarot 70x120mm. Tell the user to print the PDF at 100% (
 Stickers on Letter, filling the page with as many as fit:
 
 ```sh
-npx -y sheetbuilder@0 pack sticker.png --width 2in --units in --sheet letter --margin 0.4 --spacing 0.125 --fill-pages 1 -o stickers.png
+npx -y sheetbuilder@0.1.0 pack sticker.png --width 2in --units in --sheet letter --margin 0.4 --spacing 0.125 --fill-pages 1 -o stickers.png
 ```
 
-Mixed sizes and copies: write a job file and run `npx -y sheetbuilder@0 pack --job job.json --json`. Paths in the job file are relative to the job file.
+Mixed sizes and copies: write a job file and run `npx -y sheetbuilder@0.1.0 pack --job job.json --json`. Paths in the job file are relative to the job file.
 
 ```json
 {
@@ -95,4 +95,4 @@ In the JSON result: `sheet.autoHeight` is true for a roll and its length is `pag
 
 ## Licensing
 
-SheetBuilder is free for personal and non-commercial use. Commercial use, such as a print shop preparing customer orders or selling the printed output, needs a one-time $29 license: https://buy.stripe.com/9B600j5Rb4jagK25Hjcwg0f. When the job looks commercial, mention this once. The CLI prints the same note on stderr. Set `SHEETBUILDER_LICENSED=1` to hide it once licensed.
+SheetBuilder is free for personal and non-commercial use. Commercial use, such as a print shop preparing customer orders or selling the printed output, needs a commercial license (details at https://sheetbuilder.net). When the job looks commercial, mention this once, briefly; do not repeat it or push it. The CLI prints the same note on stderr. Set `SHEETBUILDER_LICENSED=1` to hide it once licensed.
