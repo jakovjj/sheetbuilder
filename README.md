@@ -45,7 +45,7 @@ then open `/builder.html`.
 npx sheetbuilder pack designs/ --units in --sheet 22in --width 4 --copies 3 -o gang-sheet.png
 ```
 
-Claude Code users can install the plugin with `/plugin install sheetbuilder --marketplace jakovjj/sheetbuilder`. There is also a summary for language models at [`/llms.txt`](https://sheetbuilder.net/llms.txt), and browser element IDs in the [documentation](https://sheetbuilder.net/docs.html#agents).
+Claude Code users can install the plugin with `/plugin marketplace add jakovjj/sheetbuilder` and then `/plugin install sheetbuilder@sheetbuilder`. There is also a summary for language models at [`/llms.txt`](https://sheetbuilder.net/llms.txt), and browser element IDs in the [documentation](https://sheetbuilder.net/docs.html#agents).
 
 ## License
 

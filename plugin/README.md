@@ -7,7 +7,8 @@ The plugin has one skill, `sheetbuilder`. It runs the [SheetBuilder CLI](https:/
 Install in Claude Code:
 
 ```
-/plugin install sheetbuilder --marketplace jakovjj/sheetbuilder
+/plugin marketplace add jakovjj/sheetbuilder
+/plugin install sheetbuilder@sheetbuilder
 ```
 
 Example requests:

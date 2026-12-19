@@ -64,7 +64,8 @@ The [`plugin/`](https://github.com/jakovjj/sheetbuilder/tree/main/plugin) folder
 In Claude Code:
 
 ```
-/plugin install sheetbuilder --marketplace jakovjj/sheetbuilder
+/plugin marketplace add jakovjj/sheetbuilder
+/plugin install sheetbuilder@sheetbuilder
 ```
 
 or from a terminal:

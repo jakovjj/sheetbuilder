@@ -31,7 +31,7 @@ Not to be confused with the spreadsheet "SheetBuilder" classes in Telerik, Syncf
 ## For AI agents
 
 - Command line (best for agents with a shell): `npx sheetbuilder pack <images or folders> --sheet 22in --units in -o out.png --json`. It uses the same engine as the website and makes the same layouts. Run `npx sheetbuilder --help` for every option and the JSON job file format. Exit code 2 means the images don't fit.
-- Claude plugin: `/plugin install sheetbuilder --marketplace jakovjj/sheetbuilder` adds a skill for Claude Code.
+- Claude plugin: `/plugin marketplace add jakovjj/sheetbuilder`, then `/plugin install sheetbuilder@sheetbuilder`, adds a skill for Claude Code.
 - Browser: an agent that can only control a browser can operate builder.html; element IDs are in the Documentation page, section "For AI agents".
 
 ## Optional

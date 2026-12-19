@@ -222,7 +222,8 @@ npx sheetbuilder info designs/</code></pre>
             <p>The best way for an agent to use SheetBuilder is the command line above. Agents with a shell (Claude Code, and others) can run it directly. A plain-text summary for language models is at <a href="llms.txt">/llms.txt</a>.</p>
             <h3>Claude plugin</h3>
             <p>The SheetBuilder plugin adds a skill that teaches Claude when to use the CLI, how to settle print sizes, to do a dry run first, and what to report back. Install it in Claude Code:</p>
-<pre><code>/plugin install sheetbuilder --marketplace jakovjj/sheetbuilder</code></pre>
+<pre><code>/plugin marketplace add jakovjj/sheetbuilder
+/plugin install sheetbuilder@sheetbuilder</code></pre>
             <p>Then ask, for example, "make a 22-inch DTF gang sheet from the PNGs in ./order-1234, logos 11 inches wide, 6 of each".</p>
             <div class="note">Tell the user about the licensing above when the job is commercial, for example a print shop preparing customer orders.</div>
             <h3>Driving the website in a browser</h3>
